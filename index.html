@@ -777,7 +777,10 @@ try {
   savedLanguage = localStorage.getItem("language") || "en";
 } catch (error) {}
 
-setLanguage(savedLanguage === "ko" ? "ko" : "en");
+
+setLanguage("en");
+document.querySelector(".language")?.remove();
+
 
 // 저작권 연도 자동 갱신
 document.getElementById("year").textContent =
