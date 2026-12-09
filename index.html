@@ -13,6 +13,155 @@
 
 <title>Brian Park | Personal Portfolio</title>
 
+/* Publications */
+
+.publication-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 30px;
+  margin-top: 35px;
+}
+
+.publication-card {
+  background: white;
+  border: 1px solid #dfe6ef;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 5px 20px #0b192c08;
+  transition: 0.25s;
+  display: flex;
+  flex-direction: column;
+}
+
+.publication-card:hover {
+  transform: translateY(-5px);
+  border-color: #2864b5;
+  box-shadow: 0 15px 35px #0b192c15;
+}
+
+.publication-image {
+  position: relative;
+  background: #ffffff;
+  border-bottom: 1px solid #dfe6ef;
+  aspect-ratio: 2.05 / 1;
+  display: grid;
+  align-items: center;
+  overflow: hidden;
+}
+
+.publication-crop {
+  width: 100%;
+  overflow: hidden;
+}
+
+.publication-crop.pv {
+  aspect-ratio: 1648 / 780;
+}
+
+.publication-crop.sensor {
+  aspect-ratio: 1728 / 725;
+}
+
+.publication-image img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.publication-content {
+  padding: 28px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.publication-category {
+  color: #2864b5;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  margin-bottom: 15px;
+}
+
+.publication-title {
+  color: #172b42;
+  font-size: 22px;
+  line-height: 1.4;
+  margin-bottom: 16px;
+}
+
+.publication-authors {
+  font-size: 14px;
+  color: #64748b;
+  margin-bottom: 12px;
+}
+
+.publication-authors strong {
+  color: #172b42;
+}
+
+.publication-venue {
+  color: #2864b5;
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 16px;
+}
+
+.publication-description {
+  color: #53657a;
+  font-size: 15px;
+  margin-bottom: 20px;
+}
+
+.publication-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: auto;
+}
+
+.publication-tag {
+  background: #edf3fa;
+  color: #25496f;
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-size: 12px;
+}
+
+.publication-links {
+  display: flex;
+  gap: 10px;
+  margin-top: 24px;
+}
+
+.publication-links a {
+  background: #f3f6fa;
+  border: 1px solid #dfe6ef;
+  padding: 8px 16px;
+  border-radius: 7px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.publication-links a:hover {
+  color: white;
+  background: #2864b5;
+}
+
+@media (max-width: 760px) {
+  .publication-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .publication-title {
+    font-size: 19px;
+  }
+
+  .publication-content {
+    padding: 22px;
+  }
+}
+
 <style>
 :root {
   --navy: #0b192c;
@@ -406,13 +555,16 @@ footer {
       BRIAN<span>.</span>
     </a>
 
-    <nav aria-label="Main navigation">
-      <a href="#about">About</a>
-      <a href="#experience">Experience</a>
-      <a href="#education">Education</a>
-      <a href="#projects">Projects</a>
-      <a href="#contact">Contact</a>
-    </nav>
+
+<nav aria-label="Main navigation">
+  <a href="#about">About</a>
+  <a href="#experience">Experience</a>
+  <a href="#education">Education</a>
+  <a href="#projects">Projects</a>
+  <a href="#publications">Publications</a>
+  <a href="#skills">Skills</a>
+  <a href="#contact">Contact</a>
+</nav>
 
   </div>
 </header>
@@ -645,33 +797,147 @@ footer {
 
     </div>
 
-    <!-- Publications -->
 
-    <h3 class="subheading">Publications</h3>
+<!-- Publications -->
 
-    <div class="grid">
+<div id="publications" style="margin-top:65px">
 
-      <div class="card">
-        <div class="number">PUBLICATION 01</div>
+  <div class="section-number">
+    RESEARCH &amp; PUBLICATIONS
+  </div>
 
-        <h3>
-          An Image-Based Virtual Metering and
-          ASPS Framework for Prioritizing Rooftop
-          PV Deployment in Supplier Facilities
-        </h3>
+  <h2 class="section-title">Publications</h2>
+
+  <p class="description">
+    Selected research exploring innovative
+    approaches to real-world challenges.
+  </p>
+
+  <div class="publication-grid">
+
+    <!-- Publication 01 -->
+
+    <article class="publication-card">
+
+      <div class="publication-image">
+        <div class="publication-crop pv">
+          <img
+            src="rooftop-pv.png"
+            alt="AI-assisted rooftop photovoltaic assessment framework"
+            loading="lazy">
+        </div>
       </div>
 
-      <div class="card">
-        <div class="number">PUBLICATION 02</div>
+      <div class="publication-content">
 
-        <h3>
+        <div class="publication-category">
+          AI · SUSTAINABILITY
+        </div>
+
+        <h3 class="publication-title">
+          An AI-Assisted Virtual Metering Pipeline
+          for Preliminary Energy Transition
+          Assessment of Factory Rooftop Photovoltaics
+          Using In-the-Wild Web Map Imagery
+        </h3>
+
+        <p class="publication-description">
+          An AI-assisted framework integrating
+          semantic segmentation, rooftop photovoltaic
+          potential assessment, virtual metering,
+          and supplier prioritization.
+        </p>
+
+        <div class="publication-tags">
+          <span class="publication-tag">
+            Computer Vision
+          </span>
+          <span class="publication-tag">
+            Deep Learning
+          </span>
+          <span class="publication-tag">
+            Renewable Energy
+          </span>
+          <span class="publication-tag">
+            Virtual Metering
+          </span>
+          <span class="publication-tag">
+            ASPS
+          </span>
+        </div>
+
+      </div>
+    </article>
+
+    <!-- Publication 02 -->
+
+    <article class="publication-card">
+
+      <div class="publication-image">
+        <div class="publication-crop sensor">
+          <img
+            src="smart-container.png"
+            alt="CFD-based sensor placement optimization framework"
+            loading="lazy">
+        </div>
+      </div>
+
+      <div class="publication-content">
+
+        <div class="publication-category">
+          ACK 2022 · SMART SYSTEMS
+        </div>
+
+        <h3 class="publication-title">
           Development of Sensor Placement
           Optimization Algorithm for Smart
           Container Control
         </h3>
-      </div>
 
-    </div>
+        <p class="publication-authors">
+          Jeong-ho Kim, Byeong-jin Jeon,
+          <strong>Byeong-jun Park</strong>,
+          Sang-jin Lee, Hyeon-seok Im,
+          Hyung-hoon Kim
+        </p>
+
+        <p class="publication-venue">
+          ACK 2022 Conference Proceedings
+          · Vol. 29, No. 2
+        </p>
+
+        <p class="publication-description">
+          A CFD-based sensor placement optimization
+          methodology for efficient smart container
+          monitoring, integrating thermal analysis,
+          representative space identification,
+          and sensor coverage evaluation.
+        </p>
+
+        <div class="publication-tags">
+          <span class="publication-tag">
+            CFD
+          </span>
+          <span class="publication-tag">
+            Optimization
+          </span>
+          <span class="publication-tag">
+            IoT
+          </span>
+          <span class="publication-tag">
+            Smart Logistics
+          </span>
+          <span class="publication-tag">
+            Sensor Networks
+          </span>
+        </div>
+
+      </div>
+    </article>
+
+  </div>
+</div>
+
 
     <!-- Patents -->
 
