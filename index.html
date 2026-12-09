@@ -6,6 +6,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="description" content="Brian Park — Personal Portfolio">
 <meta name="theme-color" content="#0b192c">
+
+<meta property="og:title" content="Brian Park | Personal Portfolio">
+<meta property="og:description" content="Curiosity. Growth. Perspective.">
+<meta property="og:type" content="website">
+
 <title>Brian Park | Personal Portfolio</title>
 
 <style>
@@ -30,22 +35,15 @@ html {
 }
 
 body {
-  font-family: "Segoe UI", "Malgun Gothic",
-    Arial, sans-serif;
+  font-family: "Segoe UI", Arial, sans-serif;
   color: var(--text);
   background: white;
   line-height: 1.7;
-  word-break: keep-all;
 }
 
 a {
   color: inherit;
   text-decoration: none;
-}
-
-button {
-  font: inherit;
-  cursor: pointer;
 }
 
 .container {
@@ -97,24 +95,6 @@ nav a {
 
 nav a:hover {
   color: white;
-}
-
-.language {
-  display: flex;
-  border: 1px solid #ffffff50;
-  border-radius: 5px;
-  overflow: hidden;
-}
-
-.language button {
-  border: 0;
-  background: transparent;
-  color: white;
-  padding: 7px 12px;
-}
-
-.language button.active {
-  background: var(--blue);
 }
 
 /* Hero */
@@ -174,7 +154,7 @@ nav a:hover {
   border-radius: 5px;
   font-size: 14px;
   font-weight: 600;
-  transition: 0.2s;
+  transition: .2s;
 }
 
 .btn:hover {
@@ -212,7 +192,7 @@ section.content {
 }
 
 .description {
-  max-width: 800px;
+  max-width: 850px;
   color: var(--muted);
   font-size: 17px;
 }
@@ -229,7 +209,7 @@ section.content {
   border: 1px solid #dfe6ef;
   border-radius: 8px;
   padding: 30px;
-  transition: 0.25s;
+  transition: .25s;
 }
 
 .card:hover {
@@ -262,7 +242,7 @@ section.content {
 
 .timeline-item {
   position: relative;
-  padding-bottom: 32px;
+  padding-bottom: 38px;
 }
 
 .timeline-item::before {
@@ -276,8 +256,29 @@ section.content {
   top: 8px;
 }
 
+.timeline-item h3 {
+  font-size: 23px;
+}
+
 .timeline-item p {
   color: var(--muted);
+}
+
+.date {
+  color: var(--blue);
+  font-size: 13px;
+  font-weight: 600;
+  margin: 10px 0;
+}
+
+.timeline-item ul {
+  padding-left: 20px;
+  margin-top: 15px;
+  color: var(--muted);
+}
+
+.timeline-item li {
+  margin-bottom: 8px;
 }
 
 .tags {
@@ -293,6 +294,12 @@ section.content {
   border-radius: 5px;
   color: #25496f;
   font-size: 14px;
+}
+
+.subheading {
+  font-size: 24px;
+  margin-top: 42px;
+  margin-bottom: 20px;
 }
 
 /* Contact */
@@ -341,7 +348,6 @@ footer {
   }
 
   nav {
-    order: 3;
     width: 100%;
     gap: 15px;
   }
@@ -383,6 +389,7 @@ footer {
   html {
     scroll-behavior: auto;
   }
+
   * {
     transition: none !important;
   }
@@ -400,83 +407,50 @@ footer {
     </a>
 
     <nav aria-label="Main navigation">
-      <a href="#about"
-        data-en="About"
-        data-ko="자기소개">About</a>
-
-      <a href="#experience"
-        data-en="Experience"
-        data-ko="경험">Experience</a>
-
-      <a href="#education"
-        data-en="Education"
-        data-ko="학력">Education</a>
-
-      <a href="#projects"
-        data-en="Projects"
-        data-ko="프로젝트">Projects</a>
-
-      <a href="#contact"
-        data-en="Contact"
-        data-ko="연락처">Contact</a>
+      <a href="#about">About</a>
+      <a href="#experience">Experience</a>
+      <a href="#education">Education</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
     </nav>
-
-    <div class="language">
-      <button id="en" class="active"
-        aria-pressed="true"
-        onclick="setLanguage('en')">EN</button>
-
-      <button id="ko"
-        aria-pressed="false"
-        onclick="setLanguage('ko')">KR</button>
-    </div>
 
   </div>
 </header>
 
 <main>
 
-<!-- Main -->
+<!-- Home -->
 
 <section class="hero" id="home">
   <div class="container">
 
-    <div class="eyebrow"
-      data-en="PERSONAL PORTFOLIO / 2026"
-      data-ko="개인 포트폴리오 / 2026">
+    <div class="eyebrow">
       PERSONAL PORTFOLIO / 2026
     </div>
 
     <h1>Brian Park.</h1>
 
-    <h2
-      data-en="Curiosity. Growth. Perspective."
-      data-ko="호기심, 성장, 그리고 새로운 관점.">
-      Curiosity. Growth. Perspective.
-    </h2>
+    <h2>Curiosity. Growth. Perspective.</h2>
 
-    <p
-      data-en="Exploring new ideas, developing meaningful skills, and embracing opportunities for growth."
-      data-ko="새로운 아이디어를 탐구하고 의미 있는 역량을 쌓으며 성장의 기회를 만들어갑니다.">
+    <p>
       Exploring new ideas, developing meaningful
       skills, and embracing opportunities for growth.
     </p>
 
     <div class="actions">
-      <a href="#about" class="btn"
-        data-en="Explore my profile"
-        data-ko="프로필 살펴보기">
+
+      <a href="#about" class="btn">
         Explore my profile
       </a>
 
-      <a class="btn btn-outline linkedin-link"
+      <a href="https://www.linkedin.com/in/brian-park-0a5945240/"
+        class="btn btn-outline"
         target="_blank"
-        rel="noopener noreferrer"
-        hidden>
+        rel="noopener noreferrer">
         LinkedIn ↗
       </a>
-    </div>
 
+    </div>
   </div>
 </section>
 
@@ -489,58 +463,48 @@ footer {
       01 / INTRODUCTION
     </div>
 
-    <h2 class="section-title"
-      data-en="About Me"
-      data-ko="자기소개">About Me</h2>
+    <h2 class="section-title">About Me</h2>
 
-    <p class="description"
-      data-en="Welcome to my personal website. This is a space to share my background, interests, experiences, and aspirations."
-      data-ko="제 개인 홈페이지에 오신 것을 환영합니다. 저의 배경과 관심 분야, 다양한 경험과 앞으로의 목표를 소개하는 공간입니다.">
+    <p class="description">
       Welcome to my personal website.
       This is a space to share my background,
       interests, experiences, and aspirations.
+    </p>
+
+    <p class="description" style="margin-top:18px">
+      My background spans procurement,
+      supply chain sustainability,
+      automotive semiconductors, and
+      electrical and electronics engineering.
+      I value continuous learning and
+      opportunities to explore new perspectives
+      across industries and disciplines.
     </p>
 
     <div class="grid">
 
       <a href="#experience" class="card">
         <div class="number">01</div>
-        <h3 data-en="Experience"
-          data-ko="경험">Experience</h3>
-        <p data-en="My journey and activities."
-          data-ko="다양한 경험과 활동 기록.">
-          My journey and activities.
-        </p>
+        <h3>Experience</h3>
+        <p>My journey and activities.</p>
       </a>
 
       <a href="#education" class="card">
         <div class="number">02</div>
-        <h3 data-en="Education"
-          data-ko="학력">Education</h3>
-        <p data-en="Learning and development."
-          data-ko="학습 및 성장 과정.">
-          Learning and development.
-        </p>
+        <h3>Education</h3>
+        <p>Learning and development.</p>
       </a>
 
       <a href="#projects" class="card">
         <div class="number">03</div>
-        <h3 data-en="Projects"
-          data-ko="프로젝트">Projects</h3>
-        <p data-en="Ideas and initiatives."
-          data-ko="아이디어와 프로젝트.">
-          Ideas and initiatives.
-        </p>
+        <h3>Projects</h3>
+        <p>Ideas and initiatives.</p>
       </a>
 
       <a href="#skills" class="card">
         <div class="number">04</div>
-        <h3 data-en="Skills"
-          data-ko="역량">Skills</h3>
-        <p data-en="Capabilities and interests."
-          data-ko="보유 역량과 관심 분야.">
-          Capabilities and interests.
-        </p>
+        <h3>Skills</h3>
+        <p>Capabilities and interests.</p>
       </a>
 
     </div>
@@ -556,23 +520,63 @@ footer {
       02 / EXPERIENCE
     </div>
 
-    <h2 class="section-title"
-      data-en="Experience"
-      data-ko="주요 경험">Experience</h2>
+    <h2 class="section-title">Experience</h2>
 
     <div class="timeline">
-      <div class="timeline-item">
-        <h3 data-en="Experience & Activities"
-          data-ko="경험 및 활동">
-          Experience & Activities
-        </h3>
-        <p data-en="Details coming soon."
-          data-ko="추후 업데이트 예정입니다.">
-          Details coming soon.
-        </p>
-      </div>
-    </div>
 
+      <div class="timeline-item">
+        <h3>Kia</h3>
+
+        <p>
+          Manager, Supply Chain Sustainability
+          Management Team
+        </p>
+
+        <div class="date">
+          January 2024 – Present
+        </div>
+
+        <p>
+          Procurement Strategy Business Department
+        </p>
+
+        <ul>
+          <li>
+            Supply chain decarbonization and
+            carbon neutrality strategy.
+          </li>
+          <li>
+            GHG inventories and third-party
+            verification projects.
+          </li>
+          <li>
+            Carbon neutrality governance and
+            implementation frameworks.
+          </li>
+          <li>
+            Carbon reduction planning,
+            performance monitoring, and evaluation.
+          </li>
+        </ul>
+      </div>
+
+      <div class="timeline-item">
+        <h3>Texas Instruments</h3>
+
+        <p>Technical Sales Engineer Intern</p>
+
+        <div class="date">
+          July 2023 – August 2023
+        </div>
+
+        <ul>
+          <li>Automotive Team</li>
+          <li>Technical Sales</li>
+          <li>Automotive Infotainment Sector</li>
+        </ul>
+      </div>
+
+    </div>
   </div>
 </section>
 
@@ -585,22 +589,26 @@ footer {
       03 / EDUCATION
     </div>
 
-    <h2 class="section-title"
-      data-en="Education"
-      data-ko="학력 및 교육">Education</h2>
+    <h2 class="section-title">Education</h2>
 
     <div class="card">
-      <h3 data-en="Academic Background"
-        data-ko="학업 배경">
-        Academic Background
-      </h3>
 
-      <p data-en="Details coming soon."
-        data-ko="추후 업데이트 예정입니다.">
-        Details coming soon.
+      <h3>Konkuk University</h3>
+
+      <div class="date">
+        March 2018 – February 2024
+      </div>
+
+      <p>
+        Bachelor's Degree in
+        Electrical and Electronics Engineering
       </p>
-    </div>
 
+      <p style="margin-top:10px">
+        Semiconductor Device &amp; Process
+      </p>
+
+    </div>
   </div>
 </section>
 
@@ -613,42 +621,91 @@ footer {
       04 / SELECTED PROJECTS
     </div>
 
-    <h2 class="section-title"
-      data-en="Projects"
-      data-ko="주요 프로젝트">Projects</h2>
+    <h2 class="section-title">Projects</h2>
 
     <div class="grid">
 
       <div class="card">
         <div class="number">PROJECT 01</div>
-        <h3 data-en="Personal Website"
-          data-ko="개인 홈페이지">
-          Personal Website
-        </h3>
-
-        <p
-          data-en="A bilingual personal portfolio built with HTML, CSS, JavaScript and GitHub Pages."
-          data-ko="HTML, CSS, JavaScript 및 GitHub Pages를 활용한 한영 이중 언어 개인 홈페이지입니다.">
-          A bilingual personal portfolio built with
+        <h3>Personal Website</h3>
+        <p>
+          A personal portfolio built with
           HTML, CSS, JavaScript and GitHub Pages.
         </p>
       </div>
 
       <div class="card">
         <div class="number">PROJECT 02</div>
-
-        <h3 data-en="Future Projects"
-          data-ko="향후 프로젝트">
-          Future Projects
-        </h3>
-
-        <p data-en="More projects coming soon."
-          data-ko="새로운 프로젝트를 추가할 예정입니다.">
-          More projects coming soon.
+        <h3>Smart Container Control</h3>
+        <p>
+          Research on sensor placement optimization
+          and smart container control systems.
         </p>
       </div>
 
     </div>
+
+    <!-- Publications -->
+
+    <h3 class="subheading">Publications</h3>
+
+    <div class="grid">
+
+      <div class="card">
+        <div class="number">PUBLICATION 01</div>
+
+        <h3>
+          An Image-Based Virtual Metering and
+          ASPS Framework for Prioritizing Rooftop
+          PV Deployment in Supplier Facilities
+        </h3>
+      </div>
+
+      <div class="card">
+        <div class="number">PUBLICATION 02</div>
+
+        <h3>
+          Development of Sensor Placement
+          Optimization Algorithm for Smart
+          Container Control
+        </h3>
+      </div>
+
+    </div>
+
+    <!-- Patents -->
+
+    <h3 class="subheading">Patents</h3>
+
+    <div class="card">
+      <div class="number">INTELLECTUAL PROPERTY</div>
+
+      <h3>
+        A Smart Container Control System
+        and Its Control Method
+      </h3>
+    </div>
+
+    <!-- Awards -->
+
+    <h3 class="subheading">Honors &amp; Awards</h3>
+
+    <div class="grid">
+
+      <div class="card">
+        <div class="number">HONOR 01</div>
+        <h3>ICT Mentoring Conference of KIPS</h3>
+        <p>Best Award</p>
+      </div>
+
+      <div class="card">
+        <div class="number">HONOR 02</div>
+        <h3>LG CNS DX Idea Contest</h3>
+        <p>Winning Entry</p>
+      </div>
+
+    </div>
+
   </div>
 </section>
 
@@ -661,28 +718,41 @@ footer {
       05 / CAPABILITIES
     </div>
 
-    <h2 class="section-title"
-      data-en="Skills & Interests"
-      data-ko="역량 및 관심 분야">
-      Skills & Interests
+    <h2 class="section-title">
+      Skills &amp; Interests
     </h2>
 
-    <p class="description"
-      data-en="Areas of interest and ongoing development."
-      data-ko="관심 분야와 지속적으로 발전시켜 나가는 영역입니다.">
+    <p class="description">
       Areas of interest and ongoing development.
     </p>
 
-    <!-- 본인의 실제 관심 분야로 수정하세요. -->
-
     <div class="tags">
-      <span class="tag"
-        data-en="Add your interests"
-        data-ko="관심 분야 추가 예정">
-        Add your interests
-      </span>
-    </div>
 
+      <span class="tag">Procurement Management</span>
+
+      <span class="tag">
+        Supply Chain Sustainability
+      </span>
+
+      <span class="tag">Carbon Emissions</span>
+
+      <span class="tag">GHG Accounting</span>
+
+      <span class="tag">Carbon Neutrality</span>
+
+      <span class="tag">
+        Automotive Semiconductors
+      </span>
+
+      <span class="tag">
+        Electrical &amp; Electronics Engineering
+      </span>
+
+      <span class="tag">Technical Sales</span>
+
+      <span class="tag">ISO 42001</span>
+
+    </div>
   </div>
 </section>
 
@@ -693,23 +763,17 @@ footer {
 
     <div class="eyebrow">LET'S CONNECT</div>
 
-    <h2 data-en="Get in Touch"
-      data-ko="소통하기">
-      Get in Touch
-    </h2>
+    <h2>Get in Touch</h2>
 
-    <p
-      data-en="Thank you for visiting my personal website."
-      data-ko="제 개인 홈페이지를 방문해 주셔서 감사합니다.">
+    <p>
       Thank you for visiting my personal website.
     </p>
 
-    <a class="btn linkedin-link"
+    <a
+      href="https://www.linkedin.com/in/brian-park-0a5945240/"
+      class="btn"
       target="_blank"
-      rel="noopener noreferrer"
-      hidden
-      data-en="Connect on LinkedIn ↗"
-      data-ko="LinkedIn에서 연결하기 ↗">
+      rel="noopener noreferrer">
       Connect on LinkedIn ↗
     </a>
 
@@ -720,72 +784,20 @@ footer {
 
 <footer>
   <div class="container footer-content">
+
     <span>
       © <span id="year">2026</span> Brian Park.
       All rights reserved.
     </span>
+
     <span>Personal Portfolio | GitHub Pages</span>
+
   </div>
 </footer>
 
 <script>
-
-// 본인의 LinkedIn 프로필 주소를 따옴표 안에 입력
-const linkedinURL = "";
-
-// 링크드인 연결
-if (linkedinURL.startsWith("https://www.linkedin.com/")) {
-  document.querySelectorAll(".linkedin-link")
-    .forEach(link => {
-      link.href = linkedinURL;
-      link.hidden = false;
-    });
-} else {
-  document.querySelectorAll(".linkedin-link")
-    .forEach(link => link.style.display = "none");
-}
-
-// 언어 전환 기능
-function setLanguage(lang) {
-  document.querySelectorAll("[data-en][data-ko]")
-    .forEach(element => {
-      element.textContent = element.dataset[lang];
-    });
-
-  document.documentElement.lang = lang;
-
-  ["en", "ko"].forEach(id => {
-    const active = id === lang;
-    const button = document.getElementById(id);
-    button.classList.toggle("active", active);
-    button.setAttribute("aria-pressed", active);
-  });
-
-  document.title = lang === "ko"
-    ? "Brian Park | 개인 포트폴리오"
-    : "Brian Park | Personal Portfolio";
-
-  try {
-    localStorage.setItem("language", lang);
-  } catch (error) {}
-}
-
-// 이전 언어 설정 유지
-let savedLanguage = "en";
-
-try {
-  savedLanguage = localStorage.getItem("language") || "en";
-} catch (error) {}
-
-
-setLanguage("en");
-document.querySelector(".language")?.remove();
-
-
-// 저작권 연도 자동 갱신
 document.getElementById("year").textContent =
   new Date().getFullYear();
-
 </script>
 
 </body>
