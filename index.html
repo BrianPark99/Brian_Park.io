@@ -1,26 +1,789 @@
 
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>나의 홈페이지</title>
+<meta name="description" content="Brian Park — Personal Portfolio">
+<meta name="theme-color" content="#0b192c">
+<title>Brian Park | Personal Portfolio</title>
+
 <style>
-body {
-  background: #102d24;
-  color: white;
-  font-family: sans-serif;
-  text-align: center;
-  padding: 80px 20px;
+:root {
+  --navy: #0b192c;
+  --blue: #2864b5;
+  --gold: #a8c8ef;
+  --light: #f3f6fa;
+  --text: #172b42;
+  --muted: #53657a;
 }
-h1 {
-  color: #e5c477;
-  font-size: 48px;
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 90px;
+}
+
+body {
+  font-family: "Segoe UI", "Malgun Gothic",
+    Arial, sans-serif;
+  color: var(--text);
+  background: white;
+  line-height: 1.7;
+  word-break: keep-all;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+}
+
+.container {
+  max-width: 1150px;
+  margin: auto;
+  padding: 0 28px;
+}
+
+/* Navigation */
+
+header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--navy);
+  color: white;
+  border-bottom: 1px solid #ffffff20;
+}
+
+.navbar {
+  min-height: 76px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.logo {
+  font-size: 23px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.logo span {
+  color: #75adef;
+}
+
+nav {
+  display: flex;
+  gap: 24px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+nav a {
+  font-size: 14px;
+  color: #d1dce8;
+}
+
+nav a:hover {
+  color: white;
+}
+
+.language {
+  display: flex;
+  border: 1px solid #ffffff50;
+  border-radius: 5px;
+  overflow: hidden;
+}
+
+.language button {
+  border: 0;
+  background: transparent;
+  color: white;
+  padding: 7px 12px;
+}
+
+.language button.active {
+  background: var(--blue);
+}
+
+/* Hero */
+
+.hero {
+  background:
+    radial-gradient(
+      circle at 85% 20%,
+      #24476c,
+      transparent 45%
+    ),
+    linear-gradient(130deg, #0b192c, #152f4b);
+  color: white;
+  padding: 130px 0;
+}
+
+.eyebrow {
+  color: var(--gold);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  margin-bottom: 24px;
+}
+
+.hero h1 {
+  font-size: clamp(52px, 8vw, 100px);
+  letter-spacing: -4px;
+  line-height: 1.15;
+  margin-bottom: 25px;
+}
+
+.hero h2 {
+  color: #b6cde7;
+  font-size: clamp(20px, 3vw, 30px);
+  font-weight: 400;
+  margin-bottom: 20px;
+}
+
+.hero p {
+  max-width: 620px;
+  color: #c3d0df;
+  font-size: 17px;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 35px;
+}
+
+.btn {
+  display: inline-block;
+  background: var(--blue);
+  color: white;
+  padding: 13px 25px;
+  border-radius: 5px;
+  font-size: 14px;
+  font-weight: 600;
+  transition: 0.2s;
+}
+
+.btn:hover {
+  background: #367bcd;
+  transform: translateY(-2px);
+}
+
+.btn-outline {
+  background: transparent;
+  border: 1px solid #8298b2;
+}
+
+/* Sections */
+
+section.content {
+  padding: 85px 0;
+}
+
+.light {
+  background: var(--light);
+}
+
+.section-number {
+  color: var(--blue);
+  letter-spacing: 2px;
+  font-size: 12px;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+.section-title {
+  font-size: 36px;
+  letter-spacing: -1px;
+  margin-bottom: 25px;
+}
+
+.description {
+  max-width: 800px;
+  color: var(--muted);
+  font-size: 17px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 22px;
+  margin-top: 30px;
+}
+
+.card {
+  background: white;
+  border: 1px solid #dfe6ef;
+  border-radius: 8px;
+  padding: 30px;
+  transition: 0.25s;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 30px #142c4810;
+}
+
+.card .number {
+  color: var(--blue);
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 2px;
+  margin-bottom: 18px;
+}
+
+.card h3 {
+  font-size: 23px;
+  margin-bottom: 12px;
+}
+
+.card p {
+  color: var(--muted);
+}
+
+.timeline {
+  margin-top: 30px;
+  border-left: 2px solid #c4d5ea;
+  padding-left: 28px;
+}
+
+.timeline-item {
+  position: relative;
+  padding-bottom: 32px;
+}
+
+.timeline-item::before {
+  content: "";
+  width: 12px;
+  height: 12px;
+  background: var(--blue);
+  border-radius: 50%;
+  position: absolute;
+  left: -35px;
+  top: 8px;
+}
+
+.timeline-item p {
+  color: var(--muted);
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 25px;
+}
+
+.tag {
+  padding: 9px 17px;
+  background: #e8eef6;
+  border-radius: 5px;
+  color: #25496f;
+  font-size: 14px;
+}
+
+/* Contact */
+
+.contact {
+  background: var(--navy);
+  color: white;
+  text-align: center;
+  padding: 85px 0;
+}
+
+.contact h2 {
+  font-size: 40px;
+  margin-bottom: 20px;
+}
+
+.contact p {
+  color: #c3d0df;
+  margin-bottom: 30px;
+}
+
+footer {
+  background: #071322;
+  color: #9cacc0;
+  padding: 25px 0;
+  font-size: 13px;
+}
+
+.footer-content {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+}
+
+/* Mobile */
+
+@media (max-width: 700px) {
+  .container {
+    padding: 0 22px;
+  }
+
+  .navbar {
+    flex-wrap: wrap;
+    padding-top: 15px;
+    padding-bottom: 15px;
+  }
+
+  nav {
+    order: 3;
+    width: 100%;
+    gap: 15px;
+  }
+
+  nav a {
+    font-size: 12px;
+  }
+
+  .hero {
+    padding: 85px 0;
+  }
+
+  .hero h1 {
+    letter-spacing: -2px;
+  }
+
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  section.content {
+    padding: 55px 0;
+  }
+
+  .section-title {
+    font-size: 30px;
+  }
+
+  .footer-content {
+    flex-direction: column;
+  }
+
+  html {
+    scroll-padding-top: 145px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  * {
+    transition: none !important;
+  }
 }
 </style>
 </head>
+
 <body>
-  <h1>WELCOME</h1>
-  <p>홈페이지에 오신 것을 환영합니다.</p>
+
+<header>
+  <div class="container navbar">
+
+    <a href="#home" class="logo">
+      BRIAN<span>.</span>
+    </a>
+
+    <nav aria-label="Main navigation">
+      <a href="#about"
+        data-en="About"
+        data-ko="자기소개">About</a>
+
+      <a href="#experience"
+        data-en="Experience"
+        data-ko="경험">Experience</a>
+
+      <a href="#education"
+        data-en="Education"
+        data-ko="학력">Education</a>
+
+      <a href="#projects"
+        data-en="Projects"
+        data-ko="프로젝트">Projects</a>
+
+      <a href="#contact"
+        data-en="Contact"
+        data-ko="연락처">Contact</a>
+    </nav>
+
+    <div class="language">
+      <button id="en" class="active"
+        aria-pressed="true"
+        onclick="setLanguage('en')">EN</button>
+
+      <button id="ko"
+        aria-pressed="false"
+        onclick="setLanguage('ko')">KR</button>
+    </div>
+
+  </div>
+</header>
+
+<main>
+
+<!-- Main -->
+
+<section class="hero" id="home">
+  <div class="container">
+
+    <div class="eyebrow"
+      data-en="PERSONAL PORTFOLIO / 2026"
+      data-ko="개인 포트폴리오 / 2026">
+      PERSONAL PORTFOLIO / 2026
+    </div>
+
+    <h1>Brian Park.</h1>
+
+    <h2
+      data-en="Curiosity. Growth. Perspective."
+      data-ko="호기심, 성장, 그리고 새로운 관점.">
+      Curiosity. Growth. Perspective.
+    </h2>
+
+    <p
+      data-en="Exploring new ideas, developing meaningful skills, and embracing opportunities for growth."
+      data-ko="새로운 아이디어를 탐구하고 의미 있는 역량을 쌓으며 성장의 기회를 만들어갑니다.">
+      Exploring new ideas, developing meaningful
+      skills, and embracing opportunities for growth.
+    </p>
+
+    <div class="actions">
+      <a href="#about" class="btn"
+        data-en="Explore my profile"
+        data-ko="프로필 살펴보기">
+        Explore my profile
+      </a>
+
+      <a class="btn btn-outline linkedin-link"
+        target="_blank"
+        rel="noopener noreferrer"
+        hidden>
+        LinkedIn ↗
+      </a>
+    </div>
+
+  </div>
+</section>
+
+<!-- About -->
+
+<section class="content" id="about">
+  <div class="container">
+
+    <div class="section-number">
+      01 / INTRODUCTION
+    </div>
+
+    <h2 class="section-title"
+      data-en="About Me"
+      data-ko="자기소개">About Me</h2>
+
+    <p class="description"
+      data-en="Welcome to my personal website. This is a space to share my background, interests, experiences, and aspirations."
+      data-ko="제 개인 홈페이지에 오신 것을 환영합니다. 저의 배경과 관심 분야, 다양한 경험과 앞으로의 목표를 소개하는 공간입니다.">
+      Welcome to my personal website.
+      This is a space to share my background,
+      interests, experiences, and aspirations.
+    </p>
+
+    <div class="grid">
+
+      <a href="#experience" class="card">
+        <div class="number">01</div>
+        <h3 data-en="Experience"
+          data-ko="경험">Experience</h3>
+        <p data-en="My journey and activities."
+          data-ko="다양한 경험과 활동 기록.">
+          My journey and activities.
+        </p>
+      </a>
+
+      <a href="#education" class="card">
+        <div class="number">02</div>
+        <h3 data-en="Education"
+          data-ko="학력">Education</h3>
+        <p data-en="Learning and development."
+          data-ko="학습 및 성장 과정.">
+          Learning and development.
+        </p>
+      </a>
+
+      <a href="#projects" class="card">
+        <div class="number">03</div>
+        <h3 data-en="Projects"
+          data-ko="프로젝트">Projects</h3>
+        <p data-en="Ideas and initiatives."
+          data-ko="아이디어와 프로젝트.">
+          Ideas and initiatives.
+        </p>
+      </a>
+
+      <a href="#skills" class="card">
+        <div class="number">04</div>
+        <h3 data-en="Skills"
+          data-ko="역량">Skills</h3>
+        <p data-en="Capabilities and interests."
+          data-ko="보유 역량과 관심 분야.">
+          Capabilities and interests.
+        </p>
+      </a>
+
+    </div>
+  </div>
+</section>
+
+<!-- Experience -->
+
+<section class="content light" id="experience">
+  <div class="container">
+
+    <div class="section-number">
+      02 / EXPERIENCE
+    </div>
+
+    <h2 class="section-title"
+      data-en="Experience"
+      data-ko="주요 경험">Experience</h2>
+
+    <div class="timeline">
+      <div class="timeline-item">
+        <h3 data-en="Experience & Activities"
+          data-ko="경험 및 활동">
+          Experience & Activities
+        </h3>
+        <p data-en="Details coming soon."
+          data-ko="추후 업데이트 예정입니다.">
+          Details coming soon.
+        </p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- Education -->
+
+<section class="content" id="education">
+  <div class="container">
+
+    <div class="section-number">
+      03 / EDUCATION
+    </div>
+
+    <h2 class="section-title"
+      data-en="Education"
+      data-ko="학력 및 교육">Education</h2>
+
+    <div class="card">
+      <h3 data-en="Academic Background"
+        data-ko="학업 배경">
+        Academic Background
+      </h3>
+
+      <p data-en="Details coming soon."
+        data-ko="추후 업데이트 예정입니다.">
+        Details coming soon.
+      </p>
+    </div>
+
+  </div>
+</section>
+
+<!-- Projects -->
+
+<section class="content light" id="projects">
+  <div class="container">
+
+    <div class="section-number">
+      04 / SELECTED PROJECTS
+    </div>
+
+    <h2 class="section-title"
+      data-en="Projects"
+      data-ko="주요 프로젝트">Projects</h2>
+
+    <div class="grid">
+
+      <div class="card">
+        <div class="number">PROJECT 01</div>
+        <h3 data-en="Personal Website"
+          data-ko="개인 홈페이지">
+          Personal Website
+        </h3>
+
+        <p
+          data-en="A bilingual personal portfolio built with HTML, CSS, JavaScript and GitHub Pages."
+          data-ko="HTML, CSS, JavaScript 및 GitHub Pages를 활용한 한영 이중 언어 개인 홈페이지입니다.">
+          A bilingual personal portfolio built with
+          HTML, CSS, JavaScript and GitHub Pages.
+        </p>
+      </div>
+
+      <div class="card">
+        <div class="number">PROJECT 02</div>
+
+        <h3 data-en="Future Projects"
+          data-ko="향후 프로젝트">
+          Future Projects
+        </h3>
+
+        <p data-en="More projects coming soon."
+          data-ko="새로운 프로젝트를 추가할 예정입니다.">
+          More projects coming soon.
+        </p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- Skills -->
+
+<section class="content" id="skills">
+  <div class="container">
+
+    <div class="section-number">
+      05 / CAPABILITIES
+    </div>
+
+    <h2 class="section-title"
+      data-en="Skills & Interests"
+      data-ko="역량 및 관심 분야">
+      Skills & Interests
+    </h2>
+
+    <p class="description"
+      data-en="Areas of interest and ongoing development."
+      data-ko="관심 분야와 지속적으로 발전시켜 나가는 영역입니다.">
+      Areas of interest and ongoing development.
+    </p>
+
+    <!-- 본인의 실제 관심 분야로 수정하세요. -->
+
+    <div class="tags">
+      <span class="tag"
+        data-en="Add your interests"
+        data-ko="관심 분야 추가 예정">
+        Add your interests
+      </span>
+    </div>
+
+  </div>
+</section>
+
+<!-- Contact -->
+
+<section class="contact" id="contact">
+  <div class="container">
+
+    <div class="eyebrow">LET'S CONNECT</div>
+
+    <h2 data-en="Get in Touch"
+      data-ko="소통하기">
+      Get in Touch
+    </h2>
+
+    <p
+      data-en="Thank you for visiting my personal website."
+      data-ko="제 개인 홈페이지를 방문해 주셔서 감사합니다.">
+      Thank you for visiting my personal website.
+    </p>
+
+    <a class="btn linkedin-link"
+      target="_blank"
+      rel="noopener noreferrer"
+      hidden
+      data-en="Connect on LinkedIn ↗"
+      data-ko="LinkedIn에서 연결하기 ↗">
+      Connect on LinkedIn ↗
+    </a>
+
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="container footer-content">
+    <span>
+      © <span id="year">2026</span> Brian Park.
+      All rights reserved.
+    </span>
+    <span>Personal Portfolio | GitHub Pages</span>
+  </div>
+</footer>
+
+<script>
+
+// 본인의 LinkedIn 프로필 주소를 따옴표 안에 입력
+const linkedinURL = "";
+
+// 링크드인 연결
+if (linkedinURL.startsWith("https://www.linkedin.com/")) {
+  document.querySelectorAll(".linkedin-link")
+    .forEach(link => {
+      link.href = linkedinURL;
+      link.hidden = false;
+    });
+} else {
+  document.querySelectorAll(".linkedin-link")
+    .forEach(link => link.style.display = "none");
+}
+
+// 언어 전환 기능
+function setLanguage(lang) {
+  document.querySelectorAll("[data-en][data-ko]")
+    .forEach(element => {
+      element.textContent = element.dataset[lang];
+    });
+
+  document.documentElement.lang = lang;
+
+  ["en", "ko"].forEach(id => {
+    const active = id === lang;
+    const button = document.getElementById(id);
+    button.classList.toggle("active", active);
+    button.setAttribute("aria-pressed", active);
+  });
+
+  document.title = lang === "ko"
+    ? "Brian Park | 개인 포트폴리오"
+    : "Brian Park | Personal Portfolio";
+
+  try {
+    localStorage.setItem("language", lang);
+  } catch (error) {}
+}
+
+// 이전 언어 설정 유지
+let savedLanguage = "en";
+
+try {
+  savedLanguage = localStorage.getItem("language") || "en";
+} catch (error) {}
+
+setLanguage(savedLanguage === "ko" ? "ko" : "en");
+
+// 저작권 연도 자동 갱신
+document.getElementById("year").textContent =
+  new Date().getFullYear();
+
+</script>
+
 </body>
 </html>
